@@ -3,7 +3,7 @@
     "$session": {
       "meta": {
         ".read": "auth != null && $session == 'cba91218a0557ba21db22dee5afd6c55'",
-        ".write": "$session == 'cba91218a0557ba21db22dee5afd6c55' && (auth != null && auth.token.firebase.sign_in_provider == 'google.com' && root.child('gradeChallengeV5Admins').child(auth.uid).val() == true) && newData.exists() && ((!data.exists() && newData.child('owner').val() == auth.uid) || (data.child('owner').val() == auth.uid && newData.child('owner').val() == auth.uid))",
+        ".write": "$session == 'cba91218a0557ba21db22dee5afd6c55' && (auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('gradeChallengeV5Admins').child(auth.uid).val() == true) && newData.exists() && ((!data.exists() && newData.child('owner').val() == auth.uid) || (data.child('owner').val() == auth.uid && newData.child('owner').val() == auth.uid))",
         ".validate": "newData.hasChildren(['owner','state','fingerprint','createdAt'])",
         "owner": {
           ".validate": "newData.isString() && newData.val() == auth.uid && (!data.exists() || newData.val() == data.val())"
@@ -22,8 +22,8 @@
         }
       },
       "participants": {
-        ".read": "$session == 'cba91218a0557ba21db22dee5afd6c55' && (auth != null && auth.token.firebase.sign_in_provider == 'google.com' && root.child('gradeChallengeV5Admins').child(auth.uid).val() == true && root.child('gradeChallengeV6').child($session).child('meta').child('owner').val() == auth.uid)",
-        ".write": "$session == 'cba91218a0557ba21db22dee5afd6c55' && (auth != null && auth.token.firebase.sign_in_provider == 'google.com' && root.child('gradeChallengeV5Admins').child(auth.uid).val() == true && root.child('gradeChallengeV6').child($session).child('meta').child('owner').val() == auth.uid)",
+        ".read": "$session == 'cba91218a0557ba21db22dee5afd6c55' && (auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('gradeChallengeV5Admins').child(auth.uid).val() == true && root.child('gradeChallengeV6').child($session).child('meta').child('owner').val() == auth.uid)",
+        ".write": "$session == 'cba91218a0557ba21db22dee5afd6c55' && (auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('gradeChallengeV5Admins').child(auth.uid).val() == true && root.child('gradeChallengeV6').child($session).child('meta').child('owner').val() == auth.uid)",
         "$uid": {
           ".read": "$session == 'cba91218a0557ba21db22dee5afd6c55' && auth != null && auth.uid == $uid",
           ".write": "$session == 'cba91218a0557ba21db22dee5afd6c55' && auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('gradeChallengeV6').child($session).child('meta').child('state').val() == 'open' && newData.exists()",
